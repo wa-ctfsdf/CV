@@ -1,0 +1,126 @@
+/* ==========================================================================
+   WADIFA BUILDER - PREVIEW STYLESHEET
+   A4 Canvas Container, Zoom Engine, Page Break Guides, Document Paper
+   ========================================================================== */
+
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 210mm;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  z-index: 5;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.zoom-level-indicator {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 45px;
+  text-align: center;
+}
+
+.template-selector-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Paper Wrapper */
+.paper-wrapper {
+  position: relative;
+  transform-origin: top center;
+  transition: transform 0.2s ease-out;
+  margin-bottom: 3rem;
+}
+
+/* A4 Document Paper Dimensions */
+.document-paper {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+/* Page Break Visual Divider Guide */
+.page-break-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 2px dashed #f43f5e;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.page-break-line::after {
+  content: 'Page Break';
+  position: absolute;
+  right: 12px;
+  top: -12px;
+  background: #f43f5e;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+html[dir="rtl"] .page-break-line::after {
+  right: auto;
+  left: 12px;
+}
+
+/* Base Document Typography & Layout Dynamic Tokens */
+.document-paper {
+  --doc-accent: #2563eb;
+  --doc-font-family: 'Inter', sans-serif;
+  --doc-font-size: 14px;
+  --doc-line-height: 1.5;
+  --doc-spacing: 1rem;
+}
+
+/* Apply Custom Document Values */
+.document-paper {
+  font-family: var(--doc-font-family);
+  font-size: var(--doc-font-size);
+  line-height: var(--doc-line-height);
+}
+
+/* Font Size Modifiers */
+.document-paper.font-size-compact {
+  --doc-font-size: 12px;
+  --doc-line-height: 1.4;
+  --doc-spacing: 0.75rem;
+}
+
+.document-paper.font-size-normal {
+  --doc-font-size: 14px;
+  --doc-line-height: 1.5;
+  --doc-spacing: 1rem;
+}
+
+.document-paper.font-size-large {
+  --doc-font-size: 16px;
+  --doc-line-height: 1.6;
+  --doc-spacing: 1.25rem;
+}

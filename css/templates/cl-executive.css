@@ -1,0 +1,59 @@
+/* Private Sector Executive Cover Letter Template Styling */
+.tpl-cl-executive {
+  padding: 3rem;
+  box-sizing: border-box;
+  color: #0f172a;
+  line-height: 1.7;
+}
+
+.tpl-cl-executive .executive-header-bar {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 2rem;
+  margin: -3rem -3rem 2.5rem -3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tpl-cl-executive .executive-header-bar h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tpl-cl-executive .executive-header-bar .tagline {
+  font-size: 0.9rem;
+  color: var(--doc-accent);
+  font-weight: 600;
+}
+
+.tpl-cl-executive .exec-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.tpl-cl-executive .exec-subject {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  border-bottom: 2px solid var(--doc-accent);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tpl-cl-executive .exec-body p {
+  margin-bottom: 1.25rem;
+  text-align: justify;
+  font-size: 0.95rem;
+}
+
+.tpl-cl-executive .exec-footer {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}

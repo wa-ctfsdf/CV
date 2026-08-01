@@ -1,0 +1,76 @@
+/* Classic Formal Resume Template Styling */
+.tpl-cv-classic {
+  padding: 2.5rem;
+  box-sizing: border-box;
+  color: #1a1a1a;
+}
+
+.tpl-cv-classic .header-center {
+  text-align: center;
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.tpl-cv-classic .header-center h1 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+.tpl-cv-classic .header-center .job-subtitle {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--doc-accent);
+  margin-bottom: 0.6rem;
+}
+
+.tpl-cv-classic .contact-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.tpl-cv-classic .classic-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 0.25rem;
+  margin-top: 1.4rem;
+  margin-bottom: 0.85rem;
+  color: var(--doc-accent);
+}
+
+.tpl-cv-classic .classic-item {
+  margin-bottom: 1rem;
+}
+
+.tpl-cv-classic .classic-item-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.925rem;
+}
+
+.tpl-cv-classic .classic-item-sub {
+  font-style: italic;
+  font-size: 0.875rem;
+  color: #444;
+  margin-bottom: 0.35rem;
+}
+
+.tpl-cv-classic .classic-bullet-list {
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+html[dir="rtl"] .tpl-cv-classic .classic-bullet-list {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}

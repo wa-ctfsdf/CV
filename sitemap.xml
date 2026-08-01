@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://cv.wadifa.site/</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cv.wadifa.site/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cv.wadifa.site/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cv.wadifa.site/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://cv.wadifa.site/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://cv.wadifa.site/?lang=es" />
+  </url>
+</urlset>

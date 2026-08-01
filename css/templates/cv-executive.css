@@ -1,0 +1,110 @@
+/* Executive Elegant Resume Template Styling */
+.tpl-cv-executive {
+  padding: 0;
+  display: flex;
+  min-height: 297mm;
+}
+
+.tpl-cv-executive .executive-sidebar {
+  width: 32%;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 2.2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.tpl-cv-executive .executive-main {
+  width: 68%;
+  padding: 2.2rem 2rem;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.tpl-cv-executive .sidebar-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 1.5rem auto;
+  display: block;
+  border: 3px solid var(--doc-accent);
+}
+
+.tpl-cv-executive .sidebar-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.tpl-cv-executive .sidebar-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--doc-accent);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tpl-cv-executive .sidebar-section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--doc-accent);
+  border-bottom: 1px solid #334155;
+  padding-bottom: 0.35rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.tpl-cv-executive .contact-list {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tpl-cv-executive .main-section-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--doc-accent);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.tpl-cv-executive .timeline-item {
+  position: relative;
+  padding-left: 1.25rem;
+  border-left: 2px solid #e2e8f0;
+  margin-bottom: 1.25rem;
+}
+
+html[dir="rtl"] .tpl-cv-executive .timeline-item {
+  padding-left: 0;
+  padding-right: 1.25rem;
+  border-left: none;
+  border-right: 2px solid #e2e8f0;
+}
+
+.tpl-cv-executive .timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--doc-accent);
+}
+
+html[dir="rtl"] .tpl-cv-executive .timeline-item::before {
+  left: auto;
+  right: -6px;
+}

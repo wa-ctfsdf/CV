@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>وظيفة بيلدر | صانع السيرة الذاتية ورسائل الدافع والطلبات الخطية للمباريات</title>
+  <meta name="title" content="وظيفة بيلدر | صانع السيرة الذاتية ورسائل الدافع والطلبات الخطية للمباريات">
+  <meta name="description" content="أنشئ سيرة ذاتية احترافية متوافقة مع أنظمة ATS ورسائل دافع وطلبات خطية لمباريات الوظيفة العمومية بالمغرب والقطاع الخاص مجاناً وبجودة عاليـة 300 DPI.">
+  <meta name="keywords" content="سيرة ذاتية, CV, طلب خطي, مباراة عمومية, المغرب, ATS Resume, Cover Letter, Wadifa, وظيفة, تصميم CV">
+  <meta name="author" content="Wadifa Builder">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cv.wadifa.site/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cv.wadifa.site/">
+  <meta property="og:title" content="Wadifa Builder | Free ATS Resume & Cover Letter Generator">
+  <meta property="og:description" content="Generate high-definition A4 PDF resumes and professional cover letters instantly in Arabic, French, English, German, and Spanish.">
+  <meta property="og:image" content="https://cv.wadifa.site/assets/og-image.png">
+
+  <!-- Twitter Cards -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://cv.wadifa.site/">
+  <meta property="twitter:title" content="Wadifa Builder - ATS Resume & Cover Letter Maker">
+  <meta property="twitter:description" content="Create ATS-optimized resumes and public sector competition cover letters easily.">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Wadifa Builder",
+    "url": "https://cv.wadifa.site",
+    "description": "Free privacy-friendly ATS resume builder and cover letter generator.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/preview.css">
+  <link rel="stylesheet" href="css/print.css">
+
+  <!-- Template Specific Stylesheets -->
+  <link rel="stylesheet" href="css/templates/cv-modern.css">
+  <link rel="stylesheet" href="css/templates/cv-executive.css">
+  <link rel="stylesheet" href="css/templates/cv-minimal.css">
+  <link rel="stylesheet" href="css/templates/cv-classic.css">
+  <link rel="stylesheet" href="css/templates/cl-standard.css">
+  <link rel="stylesheet" href="css/templates/cl-morocco.css">
+  <link rel="stylesheet" href="css/templates/cl-executive.css">
+
+  <!-- External Library: html2pdf.js for vector A4 PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Google AdSense Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3618365568004987" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div id="app-root">
+    <!-- Header Navbar -->
+    <header class="app-header">
+      <a href="/" class="brand-container">
+        <div class="brand-logo">W</div>
+        <span class="brand-title">Wadifa Builder</span>
+      </a>
+
+      <div class="header-actions">
+        <!-- Undo / Redo Triggers -->
+        <button class="btn btn-ghost btn-sm btn-icon" id="btn-undo" title="Undo (Ctrl+Z)" data-i18n="buttons.undo">↩️</button>
+        <button class="btn btn-ghost btn-sm btn-icon" id="btn-redo" title="Redo (Ctrl+Y)" data-i18n="buttons.redo">↪️</button>
+
+        <!-- Utility Actions -->
+        <button class="btn btn-ghost btn-sm" id="btn-load-sample" data-i18n="nav.sampleData">⚡ نموذج</button>
+        <button class="btn btn-ghost btn-sm" id="btn-reset" data-i18n="nav.reset">🔄 مسح</button>
+
+        <!-- Data Import / Export -->
+        <button class="btn btn-ghost btn-sm" id="btn-export-json" title="Save Backup JSON">💾 تصدير</button>
+        <button class="btn btn-ghost btn-sm" id="btn-import-json" title="Load JSON File">📂 استيراد</button>
+
+        <!-- Guides & Help -->
+        <button class="btn btn-ghost btn-sm" id="link-guide-resume" data-i18n="nav.guide">📖 الدليل</button>
+
+        <!-- Language Selector -->
+        <select id="lang-selector" class="form-control" style="width: auto; padding: 0.35rem 0.65rem; font-size: 0.85rem;">
+          <option value="ar">العربية (Arabic)</option>
+          <option value="fr">Français (French)</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch (German)</option>
+          <option value="es">Español (Spanish)</option>
+        </select>
+
+        <!-- Dark / Light Theme Toggle Button -->
+        <button class="btn btn-secondary btn-sm btn-icon" id="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
+
+        <!-- PDF Export Primary Button -->
+        <button class="btn btn-primary" id="btn-download-pdf" data-i18n="nav.downloadPdf">
+          📥 تحميل PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- Header AdSense Responsive Banner Container -->
+    <div class="app-ad-banner">
+      <div class="adsense-box" style="margin: 0;">
+        <ins class="adsbygoogle"
+             style="display:block; width:100%; height:50px;"
+             data-ad-client="ca-pub-3618365568004987"
+             data-ad-slot="4314248288"
+             data-ad-format="horizontal"></ins>
+      </div>
+    </div>
+
+    <!-- Main Split View Container -->
+    <main class="app-main">
+      <!-- Left Sidebar (Form Builder) -->
+      <aside class="builder-sidebar">
+        <div class="sidebar-header">
+          <div class="document-type-tabs">
+            <button class="tab-btn active" data-type="resume" data-i18n="nav.resume">
+              📄 السيرة الذاتية (CV)
+            </button>
+            <button class="tab-btn" data-type="coverLetter" data-i18n="nav.coverLetter">
+              ✉️ رسالة الدافع
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-content" id="builder-form-container">
+          <!-- Dynamically populated by form-builder.js -->
+        </div>
+
+        <!-- Sidebar Vertical AdSlot -->
+        <div style="padding: 0.5rem 1rem;">
+          <div class="adsense-box">
+            <ins class="adsbygoogle"
+                 style="display:block;"
+                 data-ad-client="ca-pub-3618365568004987"
+                 data-ad-slot="6778567856"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Live Preview Pane -->
+      <section class="preview-pane" id="preview-pane-container">
+        <!-- Dynamically populated by live-preview.js -->
+      </section>
+    </main>
+
+    <!-- Mobile Navigation Bar Toggle -->
+    <div class="view-toggle-bar">
+      <button class="view-toggle-btn active" id="mobile-view-edit">✏️ تعديل</button>
+      <button class="view-toggle-btn" id="mobile-view-preview">👁️ معاينة</button>
+    </div>
+  </div>
+
+  <!-- Entry JavaScript ES Module -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
