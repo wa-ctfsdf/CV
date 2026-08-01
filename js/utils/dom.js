@@ -1,5 +1,5 @@
 /**
- * Wadifa Builder - DOM Helper Utilities
+ * Wadifa Builder - DOM Helper Utilities v3.0
  */
 
 /**
@@ -40,30 +40,46 @@ export function $$(selector, context = document) {
   return context.querySelectorAll(selector);
 }
 
+const TOAST_ICONS = {
+  success: '✅',
+  error:   '❌',
+  danger:  '❌',
+  warning: '⚠️',
+  info:    'ℹ️'
+};
+
 /**
- * Shows a temporary toast message.
+ * Shows a temporary toast notification.
  * @param {string} message 
- * @param {'info'|'success'|'warning'|'danger'} [type='info'] 
- * @param {number} [duration=3000] 
+ * @param {'info'|'success'|'warning'|'error'|'danger'} [type='info'] 
+ * @param {number} [duration=3200] 
  */
-export function showToast(message, type = 'info', duration = 3000) {
-  let container = $('.toast-container');
-  if (!container) {
-    container = document.createElement('div');
-    container.className = 'toast-container';
-    document.body.appendChild(container);
-  }
+export function showToast(message, type = 'info', duration = 3200) {
+  // Normalize 'danger' → 'error' for CSS class
+  const cssType = type === 'danger' ? 'error' : type;
+
+  const container = document.getElementById('toast-container')
+    || (() => {
+      const el = document.createElement('div');
+      el.id = 'toast-container';
+      el.className = 'toast-container';
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+      return el;
+    })();
 
   const toast = document.createElement('div');
-  toast.className = `toast toast-${type}`;
-  toast.innerHTML = `<span>${message}</span>`;
-  
+  toast.className = `toast ${cssType}`;
+  toast.innerHTML = `
+    <span class="toast-icon">${TOAST_ICONS[type] || 'ℹ️'}</span>
+    <span class="toast-text">${message}</span>
+  `;
+
   container.appendChild(toast);
 
+  // Auto-remove
   setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
-    toast.style.transition = 'all 0.3s ease';
+    toast.classList.add('exiting');
     setTimeout(() => toast.remove(), 300);
   }, duration);
 }

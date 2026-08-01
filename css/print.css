@@ -1,65 +1,42 @@
-/* ==========================================================================
-   WADIFA BUILDER - PRINT & PDF EXPORT STYLESHEET
-   Ensures 100% pixel-perfect A4 rendering, no clipping, correct page breaks
-   ========================================================================== */
-
+/* =============================================================================
+   WADIFA BUILDER - PRINT & PDF EXPORT STYLESHEET v3.0
+   Precise A4 rendering, no margin clipping, proper page breaks
+============================================================================= */
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 0;
-  }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
-  body {
-    background: white !important;
-    color: black !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+  body > *:not(.a4-paper) { display: none !important; }
 
-  /* Hide app UI elements */
   .app-header,
-  .builder-sidebar,
+  .app-main > .builder-sidebar,
   .preview-toolbar,
-  .app-ad-banner,
-  .view-toggle-bar,
+  .preview-canvas-wrap,
+  .mobile-bottom-bar,
   .toast-container,
+  .ai-panel-overlay,
   .modal-overlay,
-  .page-break-line {
-    display: none !important;
+  .zoom-controls,
+  .page-break-guide { display: none !important; }
+
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
   }
 
-  .app-main,
-  .preview-pane {
-    display: block !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: white !important;
-    overflow: visible !important;
-  }
-
-  .paper-wrapper {
-    transform: none !important;
-    margin: 0 !important;
-    box-shadow: none !important;
-  }
-
-  .document-paper {
+  .a4-paper {
     width: 210mm !important;
     min-height: 297mm !important;
     box-shadow: none !important;
-    border-radius: 0 !important;
     margin: 0 !important;
     page-break-after: always;
+    transform: none !important;
   }
-}
 
-/* Special classes for html2pdf.js element rendering */
-.html2pdf__page-break {
-  page-break-before: always !important;
-  break-before: page !important;
-}
-
-.avoid-page-break {
-  page-break-inside: avoid !important;
-  break-inside: avoid !important;
+  /* Ensure colors print */
+  .a4-paper * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }

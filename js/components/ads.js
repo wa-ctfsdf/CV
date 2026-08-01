@@ -1,61 +1,48 @@
 /**
- * Wadifa Builder - Google AdSense Integration Engine
- * Publisher ID: ca-pub-3618365568004987
- * Slot 1: 4314248288
- * Slot 2: 6778567856
+ * Wadifa Builder - AdSense Manager v3.0
+ * Handles auto ads + manual ad slot initialization without duplicate push errors.
  */
 
-const PUBLISHER_ID = 'ca-pub-3618365568004987';
-
-export class AdSenseManager {
+class AdsManager {
   constructor() {
-    this.scriptLoaded = false;
-    this.initScript();
+    this._initialized = false;
   }
 
-  initScript() {
-    if (document.querySelector(`script[src*="${PUBLISHER_ID}"]`)) {
-      this.scriptLoaded = true;
-      return;
-    }
+  initAll() {
+    if (this._initialized) return;
+    this._initialized = true;
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUBLISHER_ID}`;
-    script.crossOrigin = 'anonymous';
-    
-    script.onload = () => {
-      this.scriptLoaded = true;
-      this.pushAds();
-    };
-
-    script.onerror = () => {
-      console.warn('AdSense script failed to load (AdBlock active or offline mode). Rendering fallback UI.');
-      this.renderFallbackPlaceholders();
-    };
-
-    document.head.appendChild(script);
-  }
-
-  pushAds() {
-    try {
-      const ads = document.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])');
-      ads.forEach(() => {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      });
-    } catch (err) {
-      console.warn('AdSense push error:', err);
-    }
-  }
-
-  renderFallbackPlaceholders() {
-    const boxes = document.querySelectorAll('.adsense-box');
-    boxes.forEach(box => {
-      if (!box.querySelector('.ad-fallback-msg')) {
-        box.innerHTML = `<span class="ad-fallback-msg">Advertisement • Wadifa Builder Free Tier</span>`;
+    // Wait for adsbygoogle script to be ready
+    const tryInit = () => {
+      if (typeof window.adsbygoogle !== 'undefined') {
+        // Push all static ins elements that haven't been initialized yet
+        const slots = document.querySelectorAll('ins.adsbygoogle:not([data-ad-status])');
+        slots.forEach(slot => {
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (e) {
+            // Ignore duplicate push errors
+          }
+        });
+      } else {
+        setTimeout(tryInit, 500);
       }
-    });
+    };
+
+    // Delay to allow async script to load
+    setTimeout(tryInit, 800);
+  }
+
+  /**
+   * Push a single newly injected ad slot (e.g. inserted by preview renderer).
+   * @param {HTMLElement} insEl 
+   */
+  pushSlot(insEl) {
+    if (!insEl || insEl.getAttribute('data-ad-status')) return;
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (e) {}
   }
 }
 
-export const adsManager = new AdSenseManager();
+export const adsManager = new AdsManager();

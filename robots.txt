@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /assets/og-image.jpg
 
 Sitemap: https://cv.wadifa.site/sitemap.xml
+
+# Wadifa Builder - Free ATS Resume & Cover Letter Generator
+# https://cv.wadifa.site
+# Contact: contact@wadifa.site

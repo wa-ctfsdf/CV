@@ -1,19 +1,26 @@
 /**
- * Wadifa Builder - Live Preview & Pagination Engine
+ * Wadifa Builder - Live Preview & Pagination Engine v3.0
  * Real-time template rendering, zoom controls, and visual page-break calculator.
  */
 
 import { store } from '../state.js';
 import { compileTemplate } from '../templates/index.js';
+import { exportToPDF } from '../utils/pdf-exporter.js';
+import { showToast } from '../utils/dom.js';
+
+const ZOOM_STEPS = [50, 75, 100, 125];
+const A4_HEIGHT_MM = 297;
 
 export class LivePreviewManager {
   constructor() {
-    this.container = document.getElementById('preview-pane-container');
-    this.zoomScale = 1.0;
+    this.container   = document.getElementById('preview-pane-container');
+    this.zoom        = 100;
+    this.isFirstRender = true;
     this.init();
   }
 
   init() {
+    if (!this.container) return;
     store.subscribe((state) => this.render(state));
     this.render(store.getState());
   }
@@ -21,90 +28,128 @@ export class LivePreviewManager {
   render(state) {
     if (!this.container) return;
 
-    const compiledHTML = compileTemplate(state);
-    const fontSizeClass = `font-size-${state.fontSize || 'normal'}`;
+    const html = compileTemplate(state);
+    const accentColor  = state.accentColor  || '#2563eb';
+    const fontFamily   = state.fontFamily   || "'Outfit','Inter',sans-serif";
+
+    // Build toolbar
+    const zoomBtns = ZOOM_STEPS.map(z => `
+      <button class="pz-btn${this.zoom === z ? ' active' : ''}" data-zoom="${z}">${z}%</button>
+    `).join('');
 
     this.container.innerHTML = `
+      <!-- Preview Toolbar -->
       <div class="preview-toolbar">
-        <div class="zoom-controls">
-          <button class="btn btn-secondary btn-sm btn-icon" id="zoom-out-btn" title="Zoom Out">🔍-</button>
-          <span class="zoom-level-indicator" id="zoom-value">${Math.round(this.zoomScale * 100)}%</span>
-          <button class="btn btn-secondary btn-sm btn-icon" id="zoom-in-btn" title="Zoom In">🔍+</button>
-          <button class="btn btn-ghost btn-sm" id="zoom-reset-btn">Reset</button>
+        <span class="preview-toolbar-label">A4 Preview</span>
+        <div class="preview-zoom-group">
+          <button class="pz-btn" id="pz-minus" title="Zoom out">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <span class="pz-value" id="pz-val">${this.zoom}%</span>
+          <button class="pz-btn" id="pz-plus" title="Zoom in">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
         </div>
-        <div style="font-size:0.85rem; color:var(--text-muted);">
-          A4 • 300 DPI Vector PDF Ready
+        ${zoomBtns}
+        <div class="preview-toolbar-actions">
+          <span class="preview-page-info">A4 • 300 DPI • PDF Ready</span>
         </div>
       </div>
 
-      <div class="paper-wrapper" style="transform: scale(${this.zoomScale});">
-        <div class="document-paper ${fontSizeClass}" style="--doc-accent: ${state.accentColor};">
-          ${compiledHTML}
+      <!-- Canvas -->
+      <div class="preview-canvas-wrap" id="preview-canvas-wrap" data-zoom="${this.zoom}">
+        <div class="a4-paper" id="a4-paper" style="--doc-accent:${accentColor};--doc-font-family:${fontFamily};">
+          ${html}
+        </div>
+
+        <!-- Ad between pages placeholder -->
+        <div class="preview-ad-slot" aria-label="Advertisement">
+          <ins class="adsbygoogle"
+               style="display:block;"
+               data-ad-client="ca-pub-3618365568004987"
+               data-ad-slot="7234156789"
+               data-ad-format="horizontal"
+               data-full-width-responsive="true"></ins>
         </div>
       </div>
     `;
 
-    this.attachZoomEvents();
-    this.calculatePageBreaks();
-  }
+    this.attachToolbarEvents();
+    this.applyZoom(this.zoom);
+    this.markPageBreaks();
 
-  attachZoomEvents() {
-    const zoomIn = document.getElementById('zoom-in-btn');
-    const zoomOut = document.getElementById('zoom-out-btn');
-    const zoomReset = document.getElementById('zoom-reset-btn');
+    // Init AdSense for newly injected ad
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){}
 
-    if (zoomIn) {
-      zoomIn.addEventListener('click', () => {
-        if (this.zoomScale < 1.6) {
-          this.zoomScale += 0.1;
-          this.updateZoomDisplay();
-        }
-      });
-    }
-
-    if (zoomOut) {
-      zoomOut.addEventListener('click', () => {
-        if (this.zoomScale > 0.5) {
-          this.zoomScale -= 0.1;
-          this.updateZoomDisplay();
-        }
-      });
-    }
-
-    if (zoomReset) {
-      zoomReset.addEventListener('click', () => {
-        this.zoomScale = 1.0;
-        this.updateZoomDisplay();
-      });
+    if (this.isFirstRender) {
+      this.isFirstRender = false;
+      this.container.querySelector('.preview-canvas-wrap')?.classList.add('animate-fade-in');
     }
   }
 
-  updateZoomDisplay() {
-    const wrapper = this.container.querySelector('.paper-wrapper');
-    const val = this.container.querySelector('#zoom-value');
-    if (wrapper) wrapper.style.transform = `scale(${this.zoomScale})`;
-    if (val) val.textContent = `${Math.round(this.zoomScale * 100)}%`;
+  attachToolbarEvents() {
+    // Zoom step buttons
+    this.container.querySelectorAll('[data-zoom]').forEach(btn => {
+      const z = parseInt(btn.dataset.zoom, 10);
+      if (isNaN(z)) return;
+      btn.addEventListener('click', () => this.applyZoom(z));
+    });
+
+    // +/- buttons
+    this.container.querySelector('#pz-minus')?.addEventListener('click', () => {
+      const idx = ZOOM_STEPS.indexOf(this.zoom);
+      if (idx > 0) this.applyZoom(ZOOM_STEPS[idx - 1]);
+    });
+    this.container.querySelector('#pz-plus')?.addEventListener('click', () => {
+      const idx = ZOOM_STEPS.indexOf(this.zoom);
+      if (idx < ZOOM_STEPS.length - 1) this.applyZoom(ZOOM_STEPS[idx + 1]);
+    });
   }
 
-  calculatePageBreaks() {
-    const paper = this.container.querySelector('.document-paper');
+  applyZoom(zoom) {
+    this.zoom = zoom;
+    const wrap = this.container.querySelector('#preview-canvas-wrap');
+    const paper = this.container.querySelector('#a4-paper');
+    const valEl = this.container.querySelector('#pz-val');
+
+    if (wrap) wrap.setAttribute('data-zoom', zoom);
+    if (valEl) valEl.textContent = `${zoom}%`;
+
+    // Apply scale transform
+    const scale = zoom / 100;
+    if (paper) {
+      paper.style.transform = `scale(${scale})`;
+      // Compensate height so canvas doesn't collapse
+      const naturalH = 297; // mm value reference; rendered height varies
+      paper.style.marginBottom = `calc(${naturalH}mm * ${scale - 1})`;
+    }
+
+    // Update active state on zoom buttons
+    this.container.querySelectorAll('[data-zoom]').forEach(btn => {
+      const bz = parseInt(btn.dataset.zoom, 10);
+      btn.classList.toggle('active', bz === zoom);
+    });
+  }
+
+  markPageBreaks() {
+    const paper = this.container.querySelector('#a4-paper');
     if (!paper) return;
 
-    // Remove old page break lines
-    const oldLines = paper.querySelectorAll('.page-break-line');
-    oldLines.forEach(line => line.remove());
+    // Remove old guides
+    paper.querySelectorAll('.page-break-guide').forEach(el => el.remove());
 
-    // A4 height in pixels at 96 DPI screen resolution is approximately 1123px (297mm)
-    const a4HeightPx = 1123;
-    const totalHeight = paper.scrollHeight;
+    // 1 CSS pixel ≈ 0.2646mm at 96dpi → A4 = 297mm = 1122.52px
+    const a4PxAt96 = 297 / 0.2646;
+    const totalH = paper.scrollHeight;
 
-    if (totalHeight > a4HeightPx) {
-      const pageCount = Math.floor(totalHeight / a4HeightPx);
-      for (let i = 1; i <= pageCount; i++) {
-        const breakLine = document.createElement('div');
-        breakLine.className = 'page-break-line';
-        breakLine.style.top = `${i * a4HeightPx}px`;
-        paper.appendChild(breakLine);
+    if (totalH > a4PxAt96) {
+      const pages = Math.floor(totalH / a4PxAt96);
+      for (let p = 1; p <= pages; p++) {
+        const guide = document.createElement('div');
+        guide.className = 'page-break-guide';
+        guide.style.top = `${p * a4PxAt96}px`;
+        guide.setAttribute('data-page', p + 1);
+        paper.appendChild(guide);
       }
     }
   }

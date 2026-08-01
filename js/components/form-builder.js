@@ -1,10 +1,11 @@
 /**
  * Wadifa Builder - Form Builder & Editor Engine
- * Renders sidebar accordions, handles dynamic array item insertion/deletion, photo cropper triggers.
+ * Renders sidebar accordions, handles dynamic array items, photo cropper triggers, and ✨ AI Assistant buttons.
  */
 
 import { store } from '../state.js';
 import { photoCropper } from './photo-cropper.js';
+import { aiAssistant } from './ai-assistant.js';
 import { debounce } from '../utils/dom.js';
 
 export class FormBuilder {
@@ -22,7 +23,7 @@ export class FormBuilder {
   render(state) {
     if (!this.container) return;
     
-    // Prevent replacing DOM if input focus is active to avoid losing cursor position
+    // Prevent replacing DOM if input focus is active to preserve cursor
     if (document.activeElement && this.container.contains(document.activeElement)) {
       return; 
     }
@@ -39,10 +40,10 @@ export class FormBuilder {
   }
 
   renderResumeForm(state) {
-    const { personal, experience, education, skills, languages, projects } = state.resume;
+    const { personal, experience, education } = state.resume;
 
     return `
-      <!-- Appearance & Style Customization Card -->
+      <!-- Appearance & Customization Card -->
       <div class="section-card">
         <div class="section-card-header">
           <div class="section-card-title">🎨 <span data-i18n="sections.appearance">Appearance & Style</span></div>
@@ -91,9 +92,9 @@ export class FormBuilder {
           <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
             ${personal.photo 
               ? `<img src="${personal.photo}" class="photo-preview-thumb">` 
-              : `<div class="photo-preview-thumb" style="background:#e2e8f0; display:flex; align-items:center; justify-content:center; color:#94a3b8;">No Pic</div>`}
+              : `<div class="photo-preview-thumb" style="background:var(--bg-secondary); display:flex; align-items:center; justify-content:center; color:var(--text-muted);">No Pic</div>`}
             <div>
-              <button class="btn btn-secondary btn-sm" id="trigger-photo-cropper" data-i18n="buttons.cropPhoto">📷 Change Photo</button>
+              <button class="btn btn-secondary btn-sm" id="trigger-photo-cropper">📸 AI Studio & Crop</button>
               ${personal.photo ? `<button class="btn btn-ghost btn-sm" id="trigger-remove-photo" style="color:#ef4444;">Remove</button>` : ''}
             </div>
           </div>
@@ -105,7 +106,7 @@ export class FormBuilder {
             </div>
             <div class="form-group">
               <label class="form-label" data-i18n="labels.jobTitle">Professional Title</label>
-              <input type="text" class="form-control" data-path="resume.personal.title" value="${personal.title || ''}">
+              <input type="text" class="form-control" id="input-personal-title" data-path="resume.personal.title" value="${personal.title || ''}">
             </div>
           </div>
 
@@ -132,7 +133,10 @@ export class FormBuilder {
           </div>
 
           <div class="form-group">
-            <label class="form-label" data-i18n="labels.summary">Professional Summary</label>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+              <label class="form-label" style="margin:0;" data-i18n="labels.summary">Professional Summary</label>
+              <button class="btn btn-ghost btn-sm trigger-ai-assistant" data-ai-task="summary" style="color:var(--accent-color); font-weight:700;">✨ Write with AI</button>
+            </div>
             <textarea class="form-control" data-path="resume.personal.summary">${personal.summary || ''}</textarea>
           </div>
         </div>
@@ -173,7 +177,10 @@ export class FormBuilder {
                   </div>
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Description (Bullet points)</label>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                    <label class="form-label" style="margin:0;">Description (Bullets)</label>
+                    <button class="btn btn-ghost btn-sm trigger-ai-assistant" data-ai-task="bullets" style="color:var(--accent-color); font-weight:700;">✨ AI Enhance Bullets</button>
+                  </div>
                   <textarea class="form-control item-input" data-array="experience" data-index="${idx}" data-field="description">${item.description || ''}</textarea>
                 </div>
               </div>
@@ -207,16 +214,6 @@ export class FormBuilder {
                     <input type="text" class="form-control item-input" data-array="education" data-index="${idx}" data-field="school" value="${item.school || ''}">
                   </div>
                 </div>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label class="form-label">Start Year</label>
-                    <input type="text" class="form-control item-input" data-array="education" data-index="${idx}" data-field="startDate" value="${item.startDate || ''}">
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Graduation Year</label>
-                    <input type="text" class="form-control item-input" data-array="education" data-index="${idx}" data-field="endDate" value="${item.endDate || ''}">
-                  </div>
-                </div>
               </div>
             `).join('')}
           </div>
@@ -230,7 +227,7 @@ export class FormBuilder {
     const cl = state.coverLetter;
 
     return `
-      <!-- Cover Letter Format & Type Selection -->
+      <!-- Cover Letter Type -->
       <div class="section-card">
         <div class="section-card-header">
           <div class="section-card-title">📝 <span data-i18n="sections.coverLetterType">Cover Letter Format</span></div>
@@ -240,9 +237,9 @@ export class FormBuilder {
           <div class="form-group">
             <label class="form-label" data-i18n="sections.coverLetterType">Select Format</label>
             <select class="form-control" id="select-cl-type">
-              <option value="standard" ${cl.type === 'standard' ? 'selected' : ''} data-i18n="types.standardCL">Standard Cover Letter</option>
-              <option value="morocco" ${cl.type === 'morocco' ? 'selected' : ''} data-i18n="types.moroccoCL">🇲🇦 Moroccan Public Sector Competition (طلب خطي)</option>
-              <option value="executive" ${cl.type === 'executive' ? 'selected' : ''} data-i18n="types.executiveCL">Private Sector Executive</option>
+              <option value="standard" ${cl.type === 'standard' ? 'selected' : ''}>Standard Cover Letter</option>
+              <option value="morocco" ${cl.type === 'morocco' ? 'selected' : ''}>🇲🇦 Moroccan Public Sector Competition (طلب خطي)</option>
+              <option value="executive" ${cl.type === 'executive' ? 'selected' : ''}>Private Sector Executive</option>
             </select>
           </div>
         </div>
@@ -251,7 +248,7 @@ export class FormBuilder {
       <!-- Applicant / Sender Info -->
       <div class="section-card">
         <div class="section-card-header">
-          <div class="section-card-title">👤 <span data-i18n="sections.personal">Sender Info</span></div>
+          <div class="section-card-title">👤 Sender Info</div>
           <span class="chevron-icon">▼</span>
         </div>
         <div class="section-card-body">
@@ -286,10 +283,10 @@ export class FormBuilder {
         </div>
       </div>
 
-      <!-- Recipient & Letter Details -->
+      <!-- Recipient & Letter Content -->
       <div class="section-card">
         <div class="section-card-header">
-          <div class="section-card-title">📌 Recipient & Subject</div>
+          <div class="section-card-title">📌 Letter Content</div>
           <span class="chevron-icon">▼</span>
         </div>
         <div class="section-card-body">
@@ -298,40 +295,25 @@ export class FormBuilder {
             <input type="text" class="form-control" data-path="coverLetter.recipientTitle" value="${cl.recipientTitle || ''}">
           </div>
 
-          ${cl.type === 'morocco' ? `
-            <div class="form-group">
-              <label class="form-label" data-i18n="labels.locationDate">Location & Date (الرباط في: ...)</label>
-              <input type="text" class="form-control" data-path="coverLetter.locationDate" value="${cl.locationDate || ''}">
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i18n="labels.reference">Reference (المرجع)</label>
-              <input type="text" class="form-control" data-path="coverLetter.reference" value="${cl.reference || ''}">
-            </div>
-          ` : ''}
-
           <div class="form-group">
             <label class="form-label" data-i18n="labels.subject">Subject Line</label>
             <input type="text" class="form-control" data-path="coverLetter.subject" value="${cl.subject || ''}">
           </div>
 
           <div class="form-group">
-            <label class="form-label">Letter Body</label>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+              <label class="form-label" style="margin:0;">Letter Body</label>
+              <button class="btn btn-ghost btn-sm trigger-ai-assistant" data-ai-task="${cl.type === 'morocco' ? 'morocco_cl' : 'corporate_cl'}" style="color:var(--accent-color); font-weight:700;">✨ Draft with AI</button>
+            </div>
             <textarea class="form-control" style="min-height:180px;" data-path="coverLetter.body">${cl.body || ''}</textarea>
           </div>
-
-          ${cl.type === 'morocco' ? `
-            <div class="form-group">
-              <label class="form-label" data-i18n="labels.attachments">Attachments (الوثائق المرفقة)</label>
-              <textarea class="form-control" data-path="coverLetter.attachments">${cl.attachments || ''}</textarea>
-            </div>
-          ` : ''}
         </div>
       </div>
     `;
   }
 
   attachFormEvents() {
-    // Accordion Toggle
+    // Accordion Toggles
     const headers = this.container.querySelectorAll('.section-card-header');
     headers.forEach(h => {
       h.addEventListener('click', () => {
@@ -339,7 +321,7 @@ export class FormBuilder {
       });
     });
 
-    // Color Swatches
+    // Swatches & Color Input
     const swatches = this.container.querySelectorAll('.color-swatch');
     swatches.forEach(swatch => {
       swatch.addEventListener('click', () => {
@@ -348,7 +330,6 @@ export class FormBuilder {
       });
     });
 
-    // Custom Color Input
     const colorPicker = this.container.querySelector('#custom-accent-picker');
     if (colorPicker) {
       colorPicker.addEventListener('change', (e) => {
@@ -402,7 +383,7 @@ export class FormBuilder {
       });
     });
 
-    // Dynamic Array Item Input Changes
+    // Dynamic Array Inputs
     const itemInputs = this.container.querySelectorAll('.item-input');
     itemInputs.forEach(input => {
       input.addEventListener('input', (e) => {
@@ -416,6 +397,18 @@ export class FormBuilder {
           newState.resume[arrayName][idx][field] = val;
           return newState;
         });
+      });
+    });
+
+    // ✨ AI Assistant Triggers
+    const aiBtns = this.container.querySelectorAll('.trigger-ai-assistant');
+    aiBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const task = btn.getAttribute('data-ai-task') || 'summary';
+        const titleInput = this.container.querySelector('#input-personal-title');
+        const title = titleInput ? titleInput.value : '';
+        aiAssistant.show(task, title);
       });
     });
 

@@ -1,126 +1,159 @@
-/* ==========================================================================
-   WADIFA BUILDER - PREVIEW STYLESHEET
-   A4 Canvas Container, Zoom Engine, Page Break Guides, Document Paper
-   ========================================================================== */
+/* =============================================================================
+   WADIFA BUILDER - PREVIEW PANE STYLESHEET v3.0
+   A4 paper canvas, zoom engine, toolbar, pagination guides
+============================================================================= */
 
+/* ─────────────────────────────────────────────
+   PREVIEW TOOLBAR
+───────────────────────────────────────────── */
 .preview-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 210mm;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 0.5rem 1rem;
-  margin-bottom: 1.5rem;
-  box-shadow: var(--shadow-sm);
-  z-index: 5;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--surface-border);
+  min-height: 48px;
+  flex-wrap: wrap;
 }
 
-.zoom-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.zoom-level-indicator {
-  font-size: 0.825rem;
+.preview-toolbar-label {
+  font-size: 12px;
   font-weight: 600;
-  color: var(--text-secondary);
-  min-width: 45px;
-  text-align: center;
+  color: var(--text-muted);
+  margin-inline-end: var(--space-2);
 }
 
-.template-selector-bar {
+.preview-zoom-group {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 3px;
+  background: var(--surface-muted);
+  border-radius: var(--radius-md);
+  padding: 2px;
+}
+.pz-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+.pz-btn:hover { background: var(--surface-border); color: var(--text-primary); }
+.pz-btn.active { background: var(--surface-card); color: var(--brand-500); box-shadow: var(--shadow-xs); }
+
+.pz-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-width: 40px;
+  text-align: center;
+  user-select: none;
 }
 
-/* Paper Wrapper */
-.paper-wrapper {
-  position: relative;
-  transform-origin: top center;
-  transition: transform 0.2s ease-out;
-  margin-bottom: 3rem;
+/* Toolbar right actions */
+.preview-toolbar-actions { margin-inline-start: auto; display: flex; gap: var(--space-2); }
+
+.preview-page-info {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
-/* A4 Document Paper Dimensions */
-.document-paper {
+/* ─────────────────────────────────────────────
+   PREVIEW CANVAS AREA
+───────────────────────────────────────────── */
+.preview-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100% - 48px);
+  padding: var(--space-8) var(--space-4);
+  gap: var(--space-6);
+  background: var(--surface-bg);
+}
+
+/* A4 Paper */
+.a4-paper {
+  --doc-accent:       #2563eb;
+  --doc-font-family:  'Outfit', 'Inter', sans-serif;
+  --doc-font-size:    10pt;
+  --doc-line-height:  1.6;
+
   width: 210mm;
   min-height: 297mm;
   background: #ffffff;
-  color: #0f172a;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
-  border-radius: 2px;
-  box-sizing: border-box;
+  box-shadow: 0 4px 40px rgba(0,0,0,.18), 0 1px 8px rgba(0,0,0,.1);
   position: relative;
   overflow: hidden;
-  margin: 0 auto;
+  transform-origin: top center;
+  transition: transform var(--transition-mid);
+  border-radius: 3px;
 }
 
-/* Page Break Visual Divider Guide */
-.page-break-line {
+/* Zoom levels */
+.preview-canvas-wrap[data-zoom="50"]  .a4-paper { transform: scale(0.5); margin-bottom: calc(-297mm * 0.5 + 0.5 * -2px); }
+.preview-canvas-wrap[data-zoom="75"]  .a4-paper { transform: scale(0.75); margin-bottom: calc(-297mm * 0.25); }
+.preview-canvas-wrap[data-zoom="100"] .a4-paper { transform: scale(1); }
+.preview-canvas-wrap[data-zoom="125"] .a4-paper { transform: scale(1.25); margin-bottom: calc(297mm * 0.25); }
+.preview-canvas-wrap[data-zoom="fit"] .a4-paper { transform: scale(var(--fit-scale, 0.65)); }
+
+/* Page break guides */
+.page-break-guide {
   position: absolute;
-  left: 0;
-  right: 0;
-  border-bottom: 2px dashed #f43f5e;
+  left: 0; right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #e2e8f0 0, #e2e8f0 6px, transparent 6px, transparent 12px);
   pointer-events: none;
-  z-index: 50;
+  z-index: 5;
 }
-
-.page-break-line::after {
-  content: 'Page Break';
+.page-break-guide::before {
+  content: 'p. ' attr(data-page);
   position: absolute;
-  right: 12px;
-  top: -12px;
-  background: #f43f5e;
-  color: white;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  right: 8px;
+  top: -10px;
+  font-size: 9px;
+  color: #94a3b8;
+  font-family: var(--font-ui);
+  background: #fff;
+  padding: 0 4px;
 }
+[dir="rtl"] .page-break-guide::before { right: auto; left: 8px; }
 
-html[dir="rtl"] .page-break-line::after {
-  right: auto;
-  left: 12px;
+/* Loading state */
+.preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  height: 100%;
+  min-height: 400px;
+  color: var(--text-muted);
 }
+.preview-placeholder svg { opacity: 0.3; }
+.preview-placeholder p { font-size: 14px; }
 
-/* Base Document Typography & Layout Dynamic Tokens */
-.document-paper {
-  --doc-accent: #2563eb;
-  --doc-font-family: 'Inter', sans-serif;
-  --doc-font-size: 14px;
-  --doc-line-height: 1.5;
-  --doc-spacing: 1rem;
-}
-
-/* Apply Custom Document Values */
-.document-paper {
-  font-family: var(--doc-font-family);
-  font-size: var(--doc-font-size);
-  line-height: var(--doc-line-height);
-}
-
-/* Font Size Modifiers */
-.document-paper.font-size-compact {
-  --doc-font-size: 12px;
-  --doc-line-height: 1.4;
-  --doc-spacing: 0.75rem;
-}
-
-.document-paper.font-size-normal {
-  --doc-font-size: 14px;
-  --doc-line-height: 1.5;
-  --doc-spacing: 1rem;
-}
-
-.document-paper.font-size-large {
-  --doc-font-size: 16px;
-  --doc-line-height: 1.6;
-  --doc-spacing: 1.25rem;
+/* ─────────────────────────────────────────────
+   ADS BETWEEN PAGES
+───────────────────────────────────────────── */
+.preview-ad-slot {
+  width: 100%;
+  max-width: 728px;
+  min-height: 90px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
 }
