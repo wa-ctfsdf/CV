@@ -26,8 +26,10 @@ class StateStore {
       fontSize: 'normal', // 'compact' | 'normal' | 'large'
       
       // Selected Templates
-      resumeTemplate: 'modern', // 'modern' | 'executive' | 'minimal' | 'classic'
-      coverLetterTemplate: 'standard', // 'standard' | 'morocco' | 'executive'
+      // Global template identifier (Canva‑style gallery). Legacy fields kept for backward compatibility.
+      activeTemplateId: 'tpl-resume-chron', // default – will be overwritten by URL param if present
+      resumeTemplate: 'modern', // legacy fallback
+      coverLetterTemplate: 'standard', // legacy fallback
 
       // Section Order
       resumeSectionOrder: ['personal', 'experience', 'education', 'skills', 'languages', 'projects'],
@@ -85,6 +87,13 @@ class StateStore {
     } else {
       // Load default sample data for initial launch
       this.loadSampleData('ar');
+    }
+
+    // Apply URL template param if present
+    const urlParams = new URLSearchParams(window.location.search);
+    const tmpl = urlParams.get('template');
+    if (tmpl) {
+      this.state.activeTemplateId = tmpl;
     }
 
     this.pushHistory();
