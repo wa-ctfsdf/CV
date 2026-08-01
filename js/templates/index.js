@@ -1,41 +1,33 @@
 /**
  * Wadifa Builder - Template Registry & Compiler
  */
-import { renderModernResume } from './resume-modern.js';
-import { renderExecutiveResume } from './resume-executive.js';
-import { renderMinimalResume } from './resume-minimal.js';
-import { renderClassicResume } from './resume-classic.js';
-import { renderStandardCL } from './cl-standard.js';
-import { renderMoroccoCL } from './cl-morocco.js';
-import { renderExecutiveCL } from './cl-executive.js';
-
-const RESUME_TEMPLATES = {
-  modern: renderModernResume,
-  executive: renderExecutiveResume,
-  minimal: renderMinimalResume,
-  classic: renderClassicResume
-};
-
-const COVER_LETTER_TEMPLATES = {
-  standard: renderStandardCL,
-  morocco: renderMoroccoCL,
-  executive: renderExecutiveCL
-};
+import { TEMPLATE_REGISTRY } from './registry.js';
 
 /**
- * Compiles and returns HTML string for current state document type and template.
- * @param {Object} state 
+ * Compiles and returns HTML string for current state document type and selected template.
+ * @param {Object} state
  * @returns {string}
  */
 export function compileTemplate(state) {
-  const isResume = state.activeDocType === 'resume';
+  let tmplId = state.activeTemplateId;
 
-  if (isResume) {
-    const renderer = RESUME_TEMPLATES[state.resumeTemplate] || renderModernResume;
-    return renderer(state);
-  } else {
-    const templateKey = state.coverLetter.type || state.coverLetterTemplate || 'standard';
-    const renderer = COVER_LETTER_TEMPLATES[templateKey] || renderStandardCL;
-    return renderer(state);
+  // Fallback map for legacy state or missing activeTemplateId
+  if (!tmplId || !TEMPLATE_REGISTRY[tmplId]) {
+    if (state.activeDocType === 'coverLetter') {
+      const type = state.coverLetter?.type || 'standard';
+      if (type === 'morocco') tmplId = 'tpl-cl-morocco';
+      else if (type === 'executive') tmplId = 'tpl-cl-executive';
+      else tmplId = 'tpl-cl-standard';
+    } else {
+      const type = state.resumeTemplate || 'modern';
+      if (type === 'executive') tmplId = 'tpl-resume-executive';
+      else if (type === 'minimal') tmplId = 'tpl-resume-minimal';
+      else if (type === 'classic') tmplId = 'tpl-resume-classic';
+      else if (type === 'chronological') tmplId = 'tpl-resume-chron';
+      else tmplId = 'tpl-resume-modern';
+    }
   }
+
+  const entry = TEMPLATE_REGISTRY[tmplId] || TEMPLATE_REGISTRY['tpl-resume-chron'];
+  return entry.render(state);
 }

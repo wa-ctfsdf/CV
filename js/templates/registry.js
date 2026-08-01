@@ -1,73 +1,98 @@
 /**
  * Wadifa Builder - Template Registry
- * Maps template IDs to rendering functions, CSS files, and thumbnails.
+ * Central mapping of template IDs to renderer modules, stylesheets, and meta details.
  */
-import { renderChronResume } from './resume-chronological.js';
-import { renderFunctionalResume } from './resume-functional.js';
-import { renderHybridResume } from './resume-hybrid.js';
+import { renderChronResume }     from './resume-chronological.js';
+import { renderModernResume }    from './resume-modern.js';
 import { renderExecutiveResume } from './resume-executive.js';
-import { renderStandardCL } from './cl-standard.js';
-import { renderMoroccoCL } from './cl-morocco.js';
-import { renderMotivationalCL } from './cl-motivational.js';
-import { renderPitchCL } from './cl-pitch.js';
+import { renderMinimalResume }   from './resume-minimal.js';
+import { renderClassicResume }   from './resume-classic.js';
+import { renderStandardCL }      from './cl-standard.js';
+import { renderMoroccoCL }       from './cl-morocco.js';
+import { renderExecutiveCL }     from './cl-executive.js';
 
 export const TEMPLATE_REGISTRY = {
-  // RESUME TEMPLATES
+  // ── RESUME TEMPLATES ────────────────────────────────────────────────────────
   'tpl-resume-chron': {
-    name: 'Chronological Resume',
+    id: 'tpl-resume-chron',
+    name: 'Chronological ATS',
+    nameAr: 'السيرة الكرونولوجية (ATS)',
     type: 'resume',
     render: renderChronResume,
     cssFile: 'css/templates/cv-chronological.css',
-    thumbnail: 'assets/thumb-resume-chron.png'
+    badge: 'Popular',
+    color: '#2563eb'
   },
-  'tpl-resume-func': {
-    name: 'Functional Resume',
+  'tpl-resume-modern': {
+    id: 'tpl-resume-modern',
+    name: 'Modern Creative',
+    nameAr: 'السيرة الحديثة المبتكرة',
     type: 'resume',
-    render: renderFunctionalResume,
-    cssFile: 'css/templates/cv-functional.css',
-    thumbnail: 'assets/thumb-resume-func.png'
-  },
-  'tpl-resume-hybrid': {
-    name: 'Hybrid Resume',
-    type: 'resume',
-    render: renderHybridResume,
-    cssFile: 'css/templates/cv-hybrid.css',
-    thumbnail: 'assets/thumb-resume-hybrid.png'
+    render: renderModernResume,
+    cssFile: 'css/templates/cv-modern.css',
+    badge: 'Pro',
+    color: '#0d9488'
   },
   'tpl-resume-executive': {
-    name: 'Executive Resume',
+    id: 'tpl-resume-executive',
+    name: 'Executive Leadership',
+    nameAr: 'سيرة القياديين والتنفيذيين',
     type: 'resume',
     render: renderExecutiveResume,
     cssFile: 'css/templates/cv-executive.css',
-    thumbnail: 'assets/thumb-resume-executive.png'
+    badge: 'Elite',
+    color: '#4f46e5'
   },
-  // COVER LETTER TEMPLATES
+  'tpl-resume-minimal': {
+    id: 'tpl-resume-minimal',
+    name: 'Minimal Tech',
+    nameAr: 'السيرة المبسطة (Minimal)',
+    type: 'resume',
+    render: renderMinimalResume,
+    cssFile: 'css/templates/cv-minimal.css',
+    badge: 'Clean',
+    color: '#0f172a'
+  },
+  'tpl-resume-classic': {
+    id: 'tpl-resume-classic',
+    name: 'Classic Corporate',
+    nameAr: 'السيرة الكلاسيكية الرسمية',
+    type: 'resume',
+    render: renderClassicResume,
+    cssFile: 'css/templates/cv-classic.css',
+    badge: 'Formal',
+    color: '#334155'
+  },
+
+  // ── COVER LETTER TEMPLATES ──────────────────────────────────────────────────
   'tpl-cl-standard': {
+    id: 'tpl-cl-standard',
     name: 'Standard Cover Letter',
+    nameAr: 'رسالة الدافع المعيارية',
     type: 'coverLetter',
     render: renderStandardCL,
     cssFile: 'css/templates/cl-standard.css',
-    thumbnail: 'assets/thumb-cl-standard.png'
+    badge: 'Universal',
+    color: '#2563eb'
   },
   'tpl-cl-morocco': {
-    name: 'Moroccan Public‑Sector CL',
+    id: 'tpl-cl-morocco',
+    name: 'Moroccan Public-Sector Letter',
+    nameAr: 'طلب خطي مباراة (المغرب)',
     type: 'coverLetter',
     render: renderMoroccoCL,
     cssFile: 'css/templates/cl-morocco.css',
-    thumbnail: 'assets/thumb-cl-morocco.png'
+    badge: 'Official 🇲🇦',
+    color: '#c53030'
   },
-  'tpl-cl-motivational': {
-    name: 'Motivational Letter',
+  'tpl-cl-executive': {
+    id: 'tpl-cl-executive',
+    name: 'Executive Pitch Letter',
+    nameAr: 'رسالة التقديم التنفيذية',
     type: 'coverLetter',
-    render: renderMotivationalCL,
-    cssFile: 'css/templates/cl-motivational.css',
-    thumbnail: 'assets/thumb-cl-motivational.png'
-  },
-  'tpl-cl-pitch': {
-    name: 'Competition Pitch Letter',
-    type: 'coverLetter',
-    render: renderPitchCL,
-    cssFile: 'css/templates/cl-pitch.css',
-    thumbnail: 'assets/thumb-cl-pitch.png'
+    render: renderExecutiveCL,
+    cssFile: 'css/templates/cl-executive.css',
+    badge: 'Premium',
+    color: '#4f46e5'
   }
 };

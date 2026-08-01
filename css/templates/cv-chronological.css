@@ -1,0 +1,94 @@
+/* Chronological ATS Resume Template Styles */
+.tpl-resume-chron {
+  font-family: var(--font-doc);
+  color: #1e293b;
+  line-height: 1.5;
+}
+.tpl-resume-chron .resume-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid #2563eb;
+  margin-bottom: 1.5rem;
+}
+.tpl-resume-chron .header-photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2563eb;
+}
+.tpl-resume-chron h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.tpl-resume-chron .job-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-top: 0.2rem;
+}
+.tpl-resume-chron .header-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.825rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+.tpl-resume-chron .section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 0.3rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+.tpl-resume-chron .experience-item,
+.tpl-resume-chron .education-item,
+.tpl-resume-chron .project-item {
+  margin-bottom: 1rem;
+}
+.tpl-resume-chron .item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.tpl-resume-chron .item-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+.tpl-resume-chron .item-date {
+  font-size: 0.825rem;
+  color: #64748b;
+  font-weight: 500;
+}
+.tpl-resume-chron .item-subtitle {
+  font-size: 0.875rem;
+  color: #2563eb;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.tpl-resume-chron .item-desc {
+  font-size: 0.85rem;
+  color: #334155;
+}
+.tpl-resume-chron .skill-badge {
+  display: inline-block;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  margin-right: 0.4rem;
+  margin-bottom: 0.4rem;
+}

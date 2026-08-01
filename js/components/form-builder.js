@@ -6,6 +6,7 @@
 import { store } from '../state.js';
 import { photoCropper } from './photo-cropper.js';
 import { aiAssistant } from './ai-assistant.js';
+import { templateGallery } from './template-gallery.js';
 import { debounce } from '../utils/dom.js';
 
 export class FormBuilder {
@@ -31,9 +32,14 @@ export class FormBuilder {
     const isResume = state.activeDocType === 'resume';
 
     if (isResume) {
-      this.container.innerHTML = this.renderResumeForm(state);
+      this.container.innerHTML = `<div id="template-gallery-mount"></div>` + this.renderResumeForm(state);
     } else {
-      this.container.innerHTML = this.renderCoverLetterForm(state);
+      this.container.innerHTML = `<div id="template-gallery-mount"></div>` + this.renderCoverLetterForm(state);
+    }
+
+    const galleryMount = this.container.querySelector('#template-gallery-mount');
+    if (galleryMount) {
+      templateGallery.mount(galleryMount);
     }
 
     this.attachFormEvents();
